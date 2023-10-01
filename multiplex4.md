@@ -1,5 +1,9 @@
 multiplex4 (m4) is a compressed file and hence has a small capacity. And can store multi-IQ data simultaneously (sample 4bit)
 
+![fileinfo](https://user-images.githubusercontent.com/64675096/246158499-59ed59cd-4cbd-4fb0-8bcc-31dce8b08ac6.png)
+![fileinfo2](https://user-images.githubusercontent.com/64675096/246158685-a75e261a-9e4e-48c6-8583-dc49740c910c.png)
+
+
 # Feature
 - [x] multi-IQ
 - [x] small capacity
@@ -59,3 +63,15 @@ if selected_data is not None:
 else:
     print(f"No data found for ID {selected_id}")
 ```
+Here this is output
+```
+Sample Rate: 1000000
+Data Format: 2.0
+IQ Data for ID 0: [1, 2, 3, 4, 5, 6]
+IQ Data for ID 1: [7, 8, 9, 10, 11, 12]
+IQ Data for ID 2: [13, 14, 15, 16, 17, 18]
+IQ Data for ID 3: [19, 20]
+---------------------------
+IQ Data for ID 0: [1, 2, 3, 4, 5, 6]
+```
+
