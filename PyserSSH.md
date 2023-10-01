@@ -1,5 +1,5 @@
 PyserSSH is a simple SSH server
-# feature
+# Feature
 
 This is **Testing Version** of PyserSSH may be a bug
 - [x] User connect
