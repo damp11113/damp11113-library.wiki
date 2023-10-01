@@ -1,5 +1,7 @@
 It is easy to make your own DSP (digital signal processing) application with low-code
 
+Please Use Float32 on DSP
+
 # Demo Code
 ## FM MPX encoder
 ```py
