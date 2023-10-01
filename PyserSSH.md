@@ -1,6 +1,6 @@
 PyserSSH is a simple SSH server
 
-## Demo code
+# Demo code
 ```py
 from damp11113.PyserSSH import SSHServer
 import os
