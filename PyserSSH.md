@@ -1,4 +1,12 @@
 PyserSSH is a simple SSH server
+# feature
+
+This is **Testing Version** of PyserSSH may be a bug
+- [x] User connect
+- [x] Set Password
+- [x] User OnType
+- [x] Command history (Beta)
+
 
 # Demo code
 ```py
@@ -37,5 +45,6 @@ To use
 
 default settings
 - username: admin
-- password: <enter>
+- password: (enter)
+
 To use `ssh admin@localhost -p 2222`
