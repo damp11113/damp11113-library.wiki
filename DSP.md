@@ -1,5 +1,3 @@
-Please Use Float32 on DSP
-
 It is easy to make your own DSP (digital signal processing) application with low-code
 
 # Demo Code
