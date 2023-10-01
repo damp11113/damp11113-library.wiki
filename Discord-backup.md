@@ -9,9 +9,9 @@ import discord
 import asyncio
 from damp11113.file import *
 from damp11113.randoms import ranstr
-from discord_backup.backup import BackupServer
-from discord_backup.info import BackupInfo
-from discord_backup.loader import BackupLoader
+from damp11113.DiscordBackup.backup import BackupServer
+from damp11113.DiscordBackup.info import BackupInfo
+from damp11113.DiscordBackup.loader import BackupLoader
 from discord.ext import commands
 import logging
 
@@ -22,12 +22,14 @@ intent = discord.Intents.default()
 intent.members = True
 bot = commands.Bot(command_prefix='!', intents=intent)
 
+
 @bot.event
 async def on_ready():
     print('Logged in as')
     print(bot.user.name)
     print(bot.user.id)
     print('------')
+
 
 @bot.command()
 async def backup(ctx):
@@ -39,6 +41,7 @@ async def backup(ctx):
     writejson(filename, json)
     print(json)
     await ctx.send(f'Backup complete. your code is {filename} for load')
+
 
 @bot.command()
 async def info(ctx, filename):
@@ -53,7 +56,8 @@ async def info(ctx, filename):
     embed.add_field(name='Member', value=info.member_count)
     embed.set_footer(text=f'Created on {info.name} at {info.create_backup_at()}')
     await ctx.send(embed=embed)
-    
+
+
 @bot.command()
 async def load(ctx, filename):
     try:
@@ -69,8 +73,10 @@ async def load(ctx, filename):
     m = await ctx.send('You are sure you want to load this backup?')
     await m.add_reaction('✅')
     await m.add_reaction('❌')
+
     def check(reaction, user):
         return user == ctx.author and str(reaction.emoji) in ['✅', '❌']
+
     try:
         reaction, user = await bot.wait_for('reaction_add', timeout=30.0, check=check)
         try:
@@ -93,6 +99,7 @@ async def load(ctx, filename):
             pass
     except asyncio.TimeoutError:
         await ctx.send('Timed out')
+
 
 bot.run('token')
 
