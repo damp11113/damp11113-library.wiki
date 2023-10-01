@@ -1,5 +1,3 @@
-# PyserSSH
-
 PyserSSH is a simple SSH server
 
 ## Demo code
