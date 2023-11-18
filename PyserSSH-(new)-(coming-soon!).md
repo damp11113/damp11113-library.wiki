@@ -1,21 +1,60 @@
-# PyserSSH
+## PyserSSH - Usage Guide
 
-**PyserSSH** is a simple and easy-to-use Python script that allows you to set up an SSH server with minimal effort. It provides basic SSH server functionalities and can be used for various purposes, including remote administration and secure file transfers.
+### Introduction
+PyserSSH is a simple SSH server allowing users to connect via SSH and perform various actions based on their permissions.
 
-## Features
+### Getting Started
+- The script initiates an SSH server allowing users to connect.
+- It listens on a specific host and port.
 
-- **User Authentication:** PyserSSH allows users to authenticate using a username and password combination. Users can log in securely to the server using their credentials.
+### Features
+- **Authentication**: Users can log in using defined accounts and their corresponding passwords.
+- **Commands**: Users can execute commands once logged in.
+- **Permissions**: Different users have different permissions (`All`, `write`, etc.) to execute commands.
+- **SFTP Support**: Optional SFTP (Secure File Transfer Protocol) support for file management.
 
-- **Customizable Prompts:** Users can customize their prompts according to their preferences, providing a personalized experience.
+### Sample Usage
+```python
+import os
+from damp11113.PyserSSH import SSHServer, AccountManager, wait_input
+import damp11113
 
-- **Interactive Shell:** PyserSSH provides an interactive shell where users can execute commands and receive outputs in real-time.
+Account = AccountManager()
+Account.add_account("admin", "", ["All"])
+Account.add_account("damp11113", "12345", ["write"])
+Account.set_prompt("damp11113", "#")
 
-- **Broadcast Messages:** Server administrators can broadcast messages to all connected users, ensuring efficient communication.
+ssh = SSHServer(Account)
 
-- **Direct Messaging:** Administrators can send direct messages to specific users connected to the server, facilitating private communication.
+@ssh.on_user("connect")
+def on_connect(channel, user):
+    print(f"User connected: {user} from {channel.getpeername()}")
 
-- **Idle Timeout:** PyserSSH includes an idle timeout feature, allowing the server to automatically disconnect users who have been inactive for a specified period, ensuring optimal resource usage.
+@ssh.on_user("command")
+def on_command(channel, command, user):
+    print(f"User command input: {command} from {user}")
+    if command == "exit":
+        channel.close()
+    elif command == "stopserver":
+        passcode = damp11113.rannum(1000, 9999)
+        print(f"passcode for stop server: {passcode}")
+        inpasscode = int(wait_input(channel, prompt="passcode for stop server: "))
+        if inpasscode == passcode:
+            ssh.stop_server()
 
-- **Event Handling:** PyserSSH supports event handling, enabling you to define custom behaviors based on specific events, enhancing flexibility and control over the server's behavior.
+print("Listening for connections...")
+ssh.run(os.path.join(os.path.dirname(os.path.realpath(__file__)), 'private_key.pem'))
+```
 
-- **Easy to Use:** The script is designed to be user-friendly and easy to set up. With minimal configuration, you can have your SSH server up and running in no time.
+### FAQ
+#### How to Add Users?
+- To add users, modify the `AccountManager` section within the script.
+- Use the `add_account` method to create new user accounts.
+
+#### Can Users Execute Specific Commands?
+- Yes, users have permissions defined in their accounts.
+- Use the `set_permissions` method in `AccountManager` to set specific permissions for users.
+
+#### How to Stop the Server?
+- A specific command (`stopserver`) can stop the server.
+- It requires a passcode that's generated when the command is requested.
