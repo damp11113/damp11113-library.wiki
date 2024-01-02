@@ -46,15 +46,3 @@ print("Listening for connections...")
 ssh.run(os.path.join(os.path.dirname(os.path.realpath(__file__)), 'private_key.pem'))
 ```
 
-### FAQ
-#### How to Add Users?
-- To add users, modify the `AccountManager` section within the script.
-- Use the `add_account` method to create new user accounts.
-
-#### Can Users Execute Specific Commands?
-- Yes, users have permissions defined in their accounts.
-- Use the `set_permissions` method in `AccountManager` to set specific permissions for users.
-
-#### How to Stop the Server?
-- A specific command (`stopserver`) can stop the server.
-- It requires a passcode that's generated when the command is requested.
