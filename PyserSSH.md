@@ -1,17 +1,12 @@
-## PyserSSH - Usage Guide
+# PyserSSH - Usage Guide
 
-### Introduction
 PyserSSH is a simple SSH server allowing users to connect via SSH and perform various actions based on their permissions.
 
-### Getting Started
-- The script initiates an SSH server allowing users to connect.
-- It listens on a specific host and port.
-
 ### Features
-- **Authentication**: Users can log in using defined accounts and their corresponding passwords.
-- **Commands**: Users can execute commands once logged in.
-- **Permissions**: Different users have different permissions (`All`, `write`, etc.) to execute commands.
-- **SFTP Support**: Optional SFTP (Secure File Transfer Protocol) support for file management.
+- [x] Authentication
+- [x] Shell
+- [x] SFTP
+- [ ] Server Status
 
 ### Sample Usage
 ```python
@@ -45,4 +40,3 @@ def on_command(channel, command, user):
 print("Listening for connections...")
 ssh.run(os.path.join(os.path.dirname(os.path.realpath(__file__)), 'private_key.pem'))
 ```
-
